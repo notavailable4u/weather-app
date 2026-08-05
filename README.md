@@ -1,5 +1,4 @@
 # Weather App (React + Open-Meteo API)
-
 [![Last Commit](https://img.shields.io/github/last-commit/notavailable4u/weather-app)](https://github.com/notavailable4u/weather-app/commits/main)
 [![Repo Size](https://img.shields.io/github/repo-size/notavailable4u/weather-app)](https://github.com/notavailable4u/weather-app)
 [![Tech](https://img.shields.io/badge/React-19-blue)](https://react.dev)
@@ -22,6 +21,7 @@ I built this project to strengthen practical frontend skills in:
 - State modeling for multi-view weather data (current, hourly, daily)
 - Responsive, accessible component design
 - Refactoring for readability and maintainability
+- Automated component, integration, and data-transformation testing
 
 ### Source
 
@@ -55,6 +55,8 @@ This project was developed from one of the [Frontend Mentor Challenge Projects](
 - [React v19.1.1](https://react.dev)
 - [Vite v7.1.7](https://vite.dev)
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react)
+- [Vitest](https://vitest.dev/)
+- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
 - [Open-Meteo API](https://open-meteo.com/)
 
 ### Requirements
@@ -77,6 +79,7 @@ Open the local URL shown in the terminal (typically `http://localhost:5173`).
 - `npm run build` - build production bundle
 - `npm run preview` - preview production build locally
 - `npm run lint` - run ESLint
+- `npm test` - run the Vitest test suite in watch mode
 
 ## Architecture Overview
 
@@ -96,11 +99,10 @@ State is organized by forecast scope (current, hourly, daily) to support multi-v
 ## Validation
 
 - Manual validation completed for core flows (search, units toggle, day selection, responsive behavior).
-- Automated tests are planned as the next project stage.
+- Automated Vitest and React Testing Library coverage includes the search form and flow, current-date rendering, weather response mapping, and weather-query handling.
 
 ## Planned Improvements
 
-- Add automated tests (Vitest/Jest + React Testing Library)
 - Migrate to TypeScript
 - Expand error/empty states and UX polish
 
@@ -140,3 +142,5 @@ Detailed examples of how AI was used in specific components are documented here:
 **Hourly Day Selection (GIF)**
 
 ![GIF of Hourly Forecast Day Selection - Desktop View](src/assets/screenshots/hourly-forecast-select-day.gif)
+
+
