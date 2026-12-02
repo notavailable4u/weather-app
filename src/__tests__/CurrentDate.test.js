@@ -1,4 +1,4 @@
-import { getIcon } from "../CurrentDate";
+import { getIcon } from "../weatherIcons";
 import { describe, expect, test } from "vitest";
 
 describe("getIcon", () => {

@@ -34,7 +34,11 @@ describe("search flow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Search" }));
 
     expect(await screen.findByText("Chicago")).toBeTruthy();
-    expect(fetchWeatherByQuery).toHaveBeenCalledWith("Chicago", "metric");
+    expect(fetchWeatherByQuery).toHaveBeenCalledWith(
+      "Chicago",
+      "metric",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
     expect(mapWeatherResponse).toHaveBeenCalledWith(apiResponse);
   });
 
@@ -84,6 +88,7 @@ describe("search flow", () => {
     expect(fetchWeatherByQuery).toHaveBeenCalledWith(
       "Unknown Place",
       "imperial",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
     expect(onApiError).toHaveBeenLastCalledWith("");
   });

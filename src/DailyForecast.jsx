@@ -1,4 +1,4 @@
-import { getIcon } from "./CurrentDate";
+import { getIcon } from "./weatherIcons";
 
 /**
  * Renders the seven-day forecast overview.
