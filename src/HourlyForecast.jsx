@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { getIcon } from "./CurrentDate";
+import { getIcon } from "./weatherIcons";
 
 /**
  * Displays the hourly forecast and lets the user select which day to inspect.
@@ -14,11 +14,11 @@ export default function HourlyForecast({
   hourlyForecast,
 }) {
   const safeDayNames = Array.isArray(dayNamesArray) ? dayNamesArray : [];
-  const safeHourlyForecast = Array.isArray(hourlyForecast) ? hourlyForecast : [];
 
   const [selectedDayIndex, setSelectedDayIndex] = useState(0);
 
   const hourlyForSelectedDay = useMemo(() => {
+    const safeHourlyForecast = Array.isArray(hourlyForecast) ? hourlyForecast : [];
     if (!safeHourlyForecast.length) {
       return [];
     }
@@ -42,7 +42,7 @@ export default function HourlyForecast({
     }
 
     return results;
-  }, [safeHourlyForecast, selectedDayIndex]);
+  }, [hourlyForecast, selectedDayIndex]);
 
   return (
     <div className="hourly">

@@ -3,11 +3,12 @@
  *
  * @param {string} query City or location query entered by the user.
  * @param {"metric"|"imperial"} measurementSystem Preferred measurement system.
+ * @param {{signal?: AbortSignal}} [options] Optional fetch options; pass `signal` to cancel both requests.
  * @returns {Promise<{location: {cityName: string, country: string}, weatherData: object}>} The raw API payload with location metadata.
  */
-export async function fetchWeatherByQuery(query, measurementSystem) {
+export async function fetchWeatherByQuery(query, measurementSystem, { signal } = {}) {
   const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`;
-  const geoResponse = await fetch(geoUrl);
+  const geoResponse = await fetch(geoUrl, { signal });
 
   if (!geoResponse.ok) {
     throw new Error(
@@ -27,7 +28,7 @@ export async function fetchWeatherByQuery(query, measurementSystem) {
     : "&wind_speed_unit=kmh&temperature_unit=celsius&precipitation_unit=mm";
 
   const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=weather_code,temperature_2m_max,temperature_2m_min&hourly=temperature_2m,weather_code&current=wind_speed_10m,temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,rain,snowfall,showers&timezone=${timezone}${unitParams}`;
-  const weatherResponse = await fetch(weatherUrl);
+  const weatherResponse = await fetch(weatherUrl, { signal });
 
   if (!weatherResponse.ok) {
     throw new Error(
